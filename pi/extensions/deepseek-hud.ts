@@ -47,7 +47,7 @@ const WIDGET_KEY = "ds-report";
 const DEBUG = process.env.DEEPSEEK_HUD_DEBUG === "1" || fs.existsSync(path.join(HOME, ".pi", "agent", "deepseek-hud.debug"));
 const LOG = path.join(os.tmpdir(), "deepseek-hud-pi.log");
 
-const DEFAULT_REPO = path.join(HOME, "Documents", "Codex", "2026-10-12-deepseek-usage-hud");
+const DEFAULT_REPO = path.join(HOME, "projects", "deepseek-usage-hud");
 /** pi's launcher resolves to node, but a custom launcher may not: spawning the
  *  HUD through a `pi` binary would just start a second agent. */
 const NODE_BIN = /(^|[\\/])node(\.exe)?$/.test(process.execPath) ? process.execPath : "node";
