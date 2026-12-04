@@ -183,8 +183,13 @@ function main() {
       console.log('            the balance settles in batches, so short windows describe');
       console.log('            settlement timing rather than spend.');
     } else {
-      const span = windowed.length >= 2 ? duration(Date.parse(windowed[windowed.length - 1].at) - Date.parse(windowed[0].at)) : '—';
-      console.log(`burn rate   withheld — only ${span} of history (needs 4h+).`);
+      const hours = Math.round(REFRESH_WINDOW_MS / 3600000);
+      if (windowed.length >= 2) {
+        const span = duration(Date.parse(windowed[windowed.length - 1].at) - Date.parse(windowed[0].at));
+        console.log(`burn rate   withheld — only ${span} of history (needs 4h+).`);
+      } else {
+        console.log(`burn rate   withheld — no balance movement in the last ${hours}h (needs 4h+ of history).`);
+      }
       console.log('            The balance settles in batches, so a short-window delta');
       console.log('            describes settlement timing, not real spend.');
     }
